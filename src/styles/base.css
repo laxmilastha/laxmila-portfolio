@@ -1,0 +1,90 @@
+:root {
+  --ink: #08262a; --ink-2: #0d3a40; --paper: #dde8e0; --paper-2: #c9dad2; --rose: #f6d6d6;
+  --rhodo: #f0476b; --rhodo-deep: #b0183f; --brass: #e3b65b;
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --text: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --pad: clamp(1.25rem, 4vw, 4.5rem);
+  --gap-section: clamp(6rem, 14vw, 12rem);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --h2: clamp(2.5rem, 6.4vw, 6.5rem);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ink); color: var(--paper); transition: background-color 0.4s; -webkit-text-size-adjust: 100%; }
+html.tone-rhodo { background: var(--rhodo-deep); }
+html.is-locked { overflow: hidden; scrollbar-gutter: stable; }
+html:has(.case[open]) { background: var(--paper); }
+html.lenis, html.lenis body { height: auto; }
+body { font: 400 clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem) / 1.55 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 750; line-height: 0.98; text-wrap: balance; }
+h2 { font-size: var(--h2); font-stretch: 112%; letter-spacing: -0.03em; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+::selection { background: var(--rhodo-deep); color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: fixed; z-index: 90; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1.25rem; background: var(--paper); color: var(--ink); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.small { font-size: 0.875em; }
+.universe { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+main { position: relative; z-index: 1; }
+
+.paper { background: var(--paper); color: var(--ink); }
+.rose { background: var(--rose); color: var(--ink); }
+.paper :focus-visible, .rose :focus-visible { outline-color: var(--rhodo-deep); }
+
+/* Buttons */
+.magnetic { display: inline-block; }
+.magnetic > span { display: inline-block; }
+.btn { padding: 0.85em 1.5em; border: 1.5px solid currentColor; border-radius: 99px; font-weight: 600; text-decoration: none; line-height: 1.1; transition: background-color 0.35s, color 0.35s; }
+.btn-solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+@media (hover: hover) {
+  .btn:hover { background: var(--paper); color: var(--ink); }
+  .btn-solid:hover { background: var(--rhodo); border-color: var(--rhodo); }
+}
+
+/* Navigation */
+.nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1rem var(--pad); transition: transform 0.6s var(--out), background-color 0.4s, color 0.4s; }
+.nav.is-away:not(.is-open):not(:focus-within) { transform: translateY(-105%); }
+.nav.is-solid { background: var(--ink); }
+[data-theme='paper'] .nav.is-solid { background: var(--paper); color: var(--ink); }
+[data-theme='rose'] .nav.is-solid { background: var(--rose); color: var(--ink); }
+[data-theme='rhodo'] .nav.is-solid { background: var(--rhodo-deep); }
+.nav a { text-decoration: none; }
+.nav-name { font: 700 1.05rem/1 var(--display); font-stretch: 110%; position: relative; z-index: 2; padding: 0.6rem 0; }
+.nav nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
+.nav nav a { display: block; overflow: hidden; font-size: 1rem; line-height: 1.5; padding: 0.35rem 0; }
+.nav nav span { display: block; position: relative; transition: transform 0.5s var(--out); }
+.nav nav span::after { content: attr(data-text) / ''; position: absolute; left: 0; top: 150%; color: var(--rhodo); }
+[data-theme='paper'] .nav.is-solid nav span::after, [data-theme='rose'] .nav.is-solid nav span::after { color: var(--rhodo-deep); }
+[data-theme='rhodo'] .nav nav span::after { color: var(--brass); }
+@media (hover: hover) { .nav nav a:hover span { transform: translateY(-150%); } }
+.nav-toggle { display: none; position: relative; z-index: 2; padding: 0.6rem 0; min-width: 44px; min-height: 44px; font-weight: 600; text-align: right; }
+@media (max-width: 799px) {
+  .nav-toggle { display: block; }
+  .nav nav { position: fixed; inset: 0; height: 100dvh; background: var(--rhodo-deep); color: var(--paper); flex-direction: column; justify-content: center; gap: 0.25rem; padding: var(--pad); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.7s var(--out), visibility 0s 0.7s; }
+  .nav nav a { font: 750 clamp(2.2rem, 11vw, 3.4rem)/1.2 var(--display); }
+  .nav nav span::after { display: none; }
+  .nav.is-open nav { clip-path: inset(0); visibility: visible; transition: clip-path 0.7s var(--out); }
+  .nav.is-open { color: var(--paper) !important; background: none !important; transform: none; }
+}
+
+/* Preloader and loupe */
+.preloader { position: fixed; z-index: 80; inset: 0; display: grid; place-items: center; background: var(--ink); }
+.preloader canvas { width: min(46vmin, 320px); height: min(46vmin, 320px); }
+.loupe { position: fixed; z-index: 30; top: 0; left: 0; width: 104px; height: 104px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1.5px var(--ink), inset 0 0 0 1.5px var(--ink); display: grid; place-items: end center; padding-bottom: 14px; font-size: 0.875rem; font-weight: 600; color: var(--paper); text-shadow: 0 0 6px var(--ink), 0 0 2px var(--ink); pointer-events: none; transform: scale(0); }
+
+/* Engraved section change */
+.engrave { height: clamp(140px, 26vh, 280px); display: flex; flex-direction: column; margin-bottom: -1px; }
+.engrave i { flex: 1; transform: scaleY(1); transform-origin: bottom; }
+.engrave i { background: linear-gradient(to top, var(--c) calc(var(--k) * 100%), transparent calc(var(--k) * 100%)); }
+.engrave[data-to='paper'] { --c: var(--paper); }
+.engrave[data-to='rose'] { --c: var(--rose); }
+.engrave[data-to='ink'] { --c: var(--ink); }
+.engrave[data-to='rhodo'] { --c: var(--rhodo-deep); }
+.engrave[data-from='paper'] { background: var(--paper); }
+.engrave[data-from='rose'] { background: var(--rose); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
