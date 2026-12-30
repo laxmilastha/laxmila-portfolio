@@ -13,7 +13,7 @@ export const profile = {
 
 /** Fill in the ones you want shown. Empty entries stay hidden. */
 export const contact: { label: string; value: string; href: string }[] = [
-  { label: 'Email', value: '', href: '' }, // e.g. value: 'you@example.com', href: 'mailto:you@example.com'
+  { label: 'Email', value: 'cresta.laxmila@gmail.com', href: 'mailto:cresta.laxmila@gmail.com' },
   { label: 'LinkedIn', value: '', href: '' },
   { label: 'GitHub', value: '', href: '' },
 ]
