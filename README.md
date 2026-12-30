@@ -21,3 +21,9 @@ Colours and type are variables at the top of `src/styles/base.css`.
 - `src/gl/universe.ts`: the Three.js field, loaded separately
 - `src/lib/field.ts`: what the 3D field does in each section
 - `src/lib/guilloche.ts`: the engraved line behind every rosette
+
+## Publishing
+
+    npm run deploy
+
+Builds the site and publishes it to https://laxmilastha.github.io/laxmila-portfolio/
